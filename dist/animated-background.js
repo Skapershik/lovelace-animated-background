@@ -416,8 +416,15 @@ function renderBackgroundHTML() {
 
   processDefaultBackground(temp_enabled);
 
+  var bg_wrap = Hui && Hui.shadowRoot.getElementById("background-video");
   if (!temp_enabled || !current_config) {
+    if (bg_wrap) {
+      bg_wrap.style.display = "none";
+    }
     return;
+  }
+  if (bg_wrap) {
+    bg_wrap.style.display = "";
   }
 
   Previous_Config = current_config;
@@ -489,13 +496,14 @@ function renderBackgroundHTML() {
           top: 0;
           min-width: 100vw; 
           min-height: 100vh;
-          z-index: -10;
+          z-index: 0;
+          pointer-events: none;
       }`;
       var div = document.createElement("div");
       div.id = "background-video";
       div.className = "bg-wrap"
       div.innerHTML = `
-     <iframe id="background-iframe" class="bg-video" frameborder="0" srcdoc="${source_doc}"/> 
+     <iframe id="background-iframe" class="bg-video" frameborder="0" srcdoc="${source_doc}"></iframe>
     `;
       Root.shadowRoot.appendChild(style);
       Root.shadowRoot.appendChild(div)
@@ -518,13 +526,14 @@ function renderBackgroundHTML() {
           top: 0;
           min-width: 100vw; 
           min-height: 100vh;
-          z-index: -10;
+          z-index: 0;
+          pointer-events: none;
       }`;
       var div = document.createElement("div");
       div.id = "background-video";
       div.className = "bg-wrap"
       div.innerHTML = `
-     <iframe id="background-iframe" class="bg-video" frameborder="0" src="${state_url}"/> 
+     <iframe id="background-iframe" class="bg-video" frameborder="0" src="${state_url}"></iframe>
     `;
       Root.shadowRoot.appendChild(style);
       Root.shadowRoot.appendChild(div)
@@ -585,6 +594,7 @@ function processDefaultBackground(temp_enabled) {
         view_holder = Root.shadowRoot.querySelector("hui-view-container");
 
         if (view_holder) {
+          view_holder.style.zIndex = temp_enabled ? "1" : "";
           view_node = view_holder.querySelector('hui-view-background');
         }
 
